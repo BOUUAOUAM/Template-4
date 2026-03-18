@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const BusinessApp());
+}
+
+class BusinessApp extends StatelessWidget {
+  const BusinessApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Business Services',
+      theme: ThemeData(
+        primarySwatch: Colors.orange,
+        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  final List<ServiceModel> services = const [
+    ServiceModel("Plumbing", Icons.plumbing),
+    ServiceModel("Electrician", Icons.electrical_services),
+    ServiceModel("Carpentry", Icons.handyman),
+    ServiceModel("Cleaning", Icons.cleaning_services),
+    ServiceModel("Painting", Icons.format_paint),
+    ServiceModel("Repair", Icons.build),
+    ServiceModel("Photography", Icons.camera_alt),
+    ServiceModel("Transport", Icons.local_shipping),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Business Services"),
+        centerTitle: true,
+        elevation: 0,
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 10),
+
+          // 🔍 Search
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: "Search services...",
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          // 🧩 Grid
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: services.length,
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 15,
+                mainAxisSpacing: 15,
+              ),
+              itemBuilder: (context, index) {
+                final service = services[index];
+                return ServiceCard(service: service);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ServiceModel {
+  final String title;
+  final IconData icon;
+
+  const ServiceModel(this.title, this.icon);
+}
+
+class ServiceCard extends StatelessWidget {
+  final ServiceModel service;
+
+  const ServiceCard({super.key, required this.service});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => DetailsPage(service: service),
+          ),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: Offset(0, 3),
+            )
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(service.icon, size: 40, color: Colors.orange),
+            const SizedBox(height: 10),
+            Text(
+              service.title,
+              style: const TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class DetailsPage extends StatelessWidget {
+  final ServiceModel service;
+
+  const DetailsPage({super.key, required this.service});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(service.title),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            Icon(service.icon, size: 80, color: Colors.orange),
+            const SizedBox(height: 20),
+            Text(
+              service.title,
+              style: const TextStyle(fontSize: 22),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              "This is a sample details page. You can add real data, API integration, or booking system here.",
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 30),
+
+            ElevatedButton.icon(
+              onPressed: () {},
+              icon: const Icon(Icons.phone),
+              label: const Text("Contact"),
+            ),
+
+            const SizedBox(height: 10),
+
+            ElevatedButton.icon(
+              onPressed: () {},
+              icon: const Icon(Icons.chat),
+              label: const Text("WhatsApp"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
